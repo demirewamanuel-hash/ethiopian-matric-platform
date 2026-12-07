@@ -6,6 +6,7 @@
   --card: #ffffff;
   --card-foreground: #1b2a29;
   --primary: #0f5e5a;
+  --primary-foreground: #ffffff;
   --muted: #edf2f1;
   --muted-foreground: #56676a;
   --border: #dce4e2;
@@ -21,6 +22,7 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
