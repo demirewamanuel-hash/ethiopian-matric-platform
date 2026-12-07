@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { PracticeTest } from "@/lib/types";
 
@@ -19,7 +20,12 @@ export function TestsList({ tests }: TestsListProps) {
           {tests.map((test) => (
             <li key={test.id} className="flex items-center justify-between gap-4 px-5 py-4">
               <div className="flex flex-col gap-1">
-                <span className="font-medium">{test.title}</span>
+                <Link
+                  href={`/subjects/${test.subjectSlug}/tests/${test.id}`}
+                  className="w-fit font-medium underline-offset-4 hover:underline focus-visible:underline"
+                >
+                  {test.title}
+                </Link>
                 <span className="text-sm text-muted-foreground">
                   {test.questionCount} questions · {test.durationMinutes} min
                 </span>

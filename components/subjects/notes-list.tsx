@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { StudyNote } from "@/lib/types";
 
@@ -19,7 +20,12 @@ export function NotesList({ notes }: NotesListProps) {
           {notes.map((note) => (
             <li key={note.id} className="flex items-center justify-between gap-4 px-5 py-4">
               <div className="flex flex-col gap-1">
-                <span className="font-medium">{note.title}</span>
+                <Link
+                  href={`/subjects/${note.subjectSlug}/notes/${note.id}`}
+                  className="w-fit font-medium underline-offset-4 hover:underline focus-visible:underline"
+                >
+                  {note.title}
+                </Link>
                 <span className="text-sm text-muted-foreground">About {note.readingMinutes} min read</span>
               </div>
               <Badge variant={note.completed ? "default" : "outline"}>

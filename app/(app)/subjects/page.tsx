@@ -18,13 +18,17 @@ export default function SubjectsPage() {
         </p>
       </header>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {subjectProgress.map((progress) => (
-          <li key={progress.subject.slug} className="flex">
-            <SubjectCard progress={progress} />
-          </li>
-        ))}
-      </ul>
+      {subjectProgress.length === 0 ? (
+        <p className="text-muted-foreground">No subjects have been published yet.</p>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {subjectProgress.map((progress) => (
+            <li key={progress.subject.slug} className="flex">
+              <SubjectCard progress={progress} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

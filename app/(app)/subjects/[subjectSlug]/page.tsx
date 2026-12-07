@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { NotesList } from "@/components/subjects/notes-list";
 import { SubjectHeader } from "@/components/subjects/subject-header";
 import { TestsList } from "@/components/subjects/tests-list";
-import { subjects } from "@/lib/mock-data";
+import { subjects } from "@/lib/sample-fixtures";
 import {
   getNotesForSubject,
   getSubjectBySlug,

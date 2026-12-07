@@ -1,4 +1,4 @@
-import { practiceTests, studyNotes, subjects } from "@/lib/mock-data";
+import { practiceTests, studyNotes, subjects } from "@/lib/sample-fixtures";
 import type {
   OverallProgress,
   PracticeTest,
@@ -32,6 +32,14 @@ export function getNotesForSubject(slug: string): StudyNote[] {
 
 export function getTestsForSubject(slug: string): PracticeTest[] {
   return practiceTests.filter((test) => test.subjectSlug === slug);
+}
+
+export function getNoteById(subjectSlug: string, noteId: string): StudyNote | undefined {
+  return studyNotes.find((note) => note.subjectSlug === subjectSlug && note.id === noteId);
+}
+
+export function getTestById(subjectSlug: string, testId: string): PracticeTest | undefined {
+  return practiceTests.find((test) => test.subjectSlug === subjectSlug && test.id === testId);
 }
 
 export function getSubjectProgress(subject: Subject): SubjectProgress {
