@@ -1,12 +1,6 @@
-import { cn } from "@/lib/utils";
+type ProgressBarProps = { value: number; label: string };
 
-type ProgressProps = {
-  value: number;
-  label: string;
-  className?: string;
-};
-
-function Progress({ value, label, className }: ProgressProps) {
+export function ProgressBar({ value, label }: ProgressBarProps) {
   const percent = Math.min(100, Math.max(0, Math.round(value)));
 
   return (
@@ -16,14 +10,9 @@ function Progress({ value, label, className }: ProgressProps) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
-      className={cn("h-2 w-full overflow-hidden rounded-full bg-muted", className)}
+      className="h-2 w-full overflow-hidden rounded-full bg-muted"
     >
-      <div
-        className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none"
-        style={{ width: `${percent}%` }}
-      />
+      <div className="h-full rounded-full bg-primary" style={{ width: `${percent}%` }} />
     </div>
   );
 }
-
-export { Progress };
